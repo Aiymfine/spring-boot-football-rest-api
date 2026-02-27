@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Ethical hacking 10</title>
+</head>
+<body>
+<h1>Добро пожаловать!</h1>
+
+<p th:text="${message}">Здесь появится приветствие</p>
+
+<hr>
+
+<form th:action="@{/hello}" method="post">
+    <label for="nameInput">Введите ваше имя:</label>
+
+    <input type="text" id="nameInput" name="userName" required>
+
+    <button type="submit">Отправить</button>
+</form>
+</body>
+</html>

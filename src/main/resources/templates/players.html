@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Players</title></head>
+<body>
+    <h1>Football Players</h1>
+
+    <form action="/players/add" method="post">
+        <input type="text" name="name" placeholder="Name" required/>
+        <input type="text" name="club" placeholder="Club" required/>
+        <input type="text" name="position" placeholder="Position" required/>
+        <input type="number" name="age" placeholder="Age" required/>
+        <button type="submit">Add Player</button>
+    </form>
+
+    <hr/>
+
+    <table border="1">
+        <tr>
+            <th>Name</th><th>Club</th><th>Position</th><th>Age</th>
+        </tr>
+        <tr th:each="p : ${players}">
+            <td th:text="${p.name}"></td>
+            <td th:text="${p.club}"></td>
+            <td th:text="${p.position}"></td>
+            <td th:text="${p.age}"></td>
+        </tr>
+    </table>
+
+    <a href="/">Back to Home</a>
+</body>
+</html>
